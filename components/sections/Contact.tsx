@@ -343,7 +343,6 @@ export default function Contact() {
                   value={form.firstName}
                   onChange={handleChange}
                   required
-                  autoFocus
                   className="px-4 py-3 rounded-xl border border-black/12 text-sm outline-none focus:border-forest-light"
                 />
                 <input
