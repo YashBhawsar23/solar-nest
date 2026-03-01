@@ -52,9 +52,9 @@ export const FEATURES = [
   },
   {
     icon: "🛡️",
-    title: "25-Year Panel Warranty",
+    title: "30-Year Panel Warranty",
     description:
-      "Tier-1 panels with 25-year performance guarantee. 80% output guaranteed even after 25 years of operation.",
+      "Tier-1 panels with 30-year performance guarantee. 80% output guaranteed even after 30 years of operation.",
   },
   {
     icon: "📞",
@@ -119,13 +119,13 @@ export const FAQS = [
   {
     question: "What warranty do you offer?",
     answer:
-      "25-year performance warranty on panels, 10-year product warranty on inverters, and 5-year workmanship warranty on installation. Annual Maintenance Contracts (AMC) are also available.",
+      "30-year performance warranty on panels, 10-year product warranty on inverters, and 5-year workmanship warranty on installation. Annual Maintenance Contracts (AMC) are also available.",
   },
 ] as const;
 
 export const STATS = [
   { value: "5,000+", label: "Homes Powered" },
   { value: "₹0", label: "Down Payment Options" },
-  { value: "25 Yr", label: "Panel Warranty" },
+  { value: "30 Yr", label: "Panel Warranty" },
   { value: "98%", label: "Customer Satisfaction" },
 ] as const;

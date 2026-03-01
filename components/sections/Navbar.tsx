@@ -31,7 +31,10 @@ export default function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="font-fraunces font-black text-2xl text-sun tracking-tight">
+        <Link
+          href="/"
+          className="font-fraunces font-black text-2xl text-sun tracking-tight"
+        >
           Solar<span className="text-white">Nest</span>
         </Link>
 

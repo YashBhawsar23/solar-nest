@@ -2,34 +2,252 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600&display=swap");
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@300;400;500&display=swap");
 
-  body {
-    @apply bg-cream text-forest font-sans overflow-x-hidden;
+.tb-section {
+  background: #06090a;
+  font-family: "Outfit", sans-serif;
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tb-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 200px;
+  background: radial-gradient(
+    ellipse,
+    rgba(251, 191, 36, 0.07) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Fade edges — narrow on mobile, wider on desktop */
+.tb-fade-left,
+.tb-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  z-index: 2;
+  pointer-events: none;
+}
+.tb-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #06090a 40%, transparent);
+}
+.tb-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #06090a 40%, transparent);
+}
+@media (min-width: 768px) {
+  .tb-fade-left,
+  .tb-fade-right {
+    width: 180px;
   }
+}
+
+/* Header */
+.tb-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+  padding: 0 5vw;
+}
+
+.tb-line {
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12));
+}
+.tb-line.right {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.tb-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  /* color: rgba(255, 255, 255, 0.3); */
+  color: rgba(251, 191, 36, 0.6);
+  white-space: nowrap;
+}
+
+/* Marquee track */
+.tb-track-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.tb-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: tb-scroll 28s linear infinite;
+}
+
+.tb-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes tb-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+/* Individual client pill — tighter on mobile */
+.tb-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 1.25rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: default;
+  transition: opacity 0.25s;
+}
+@media (min-width: 768px) {
+  .tb-item {
+    gap: 0.9rem;
+    padding: 0 3rem;
+  }
+}
+
+.tb-item:hover {
+  opacity: 1 !important;
+}
+
+.tb-track:not(:hover) .tb-item {
+  opacity: 0.55;
+}
+
+.tb-item:hover .tb-abbr {
+  background: rgba(251, 191, 36, 0.15);
+  border-color: rgba(251, 191, 36, 0.4);
+  color: #fbbf24;
+}
+
+/* Smaller badge on mobile */
+.tb-abbr {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+  font-family: "Syne", sans-serif;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+@media (min-width: 768px) {
+  .tb-abbr {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 0.6rem;
+  }
+}
+
+/* Smaller name text on mobile */
+.tb-name {
+  font-family: "Syne", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  transition: color 0.25s;
+}
+@media (min-width: 768px) {
+  .tb-name {
+    font-size: 1rem;
+  }
+}
+
+.tb-item:hover .tb-name {
+  color: #fff;
+}
+
+/* Footer — wraps gracefully on mobile */
+.tb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 3rem;
+  padding: 0 5vw;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.tb-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(251, 191, 36, 0.5);
+  flex-shrink: 0;
+}
+
+/* Hide dots on very small screens */
+@media (max-width: 400px) {
+  .tb-dot {
+    display: none;
+  }
+}
+
+.tb-footer-text {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.2);
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.tb-footer-highlight {
+  color: rgba(251, 191, 36, 0.6);
+  font-weight: 500;
 }
 
 @layer utilities {
   .hero-grid-bg {
     background-image:
-      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 60px 60px;
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, #F5A623, #4CAF50);
+    background: linear-gradient(135deg, #f5a623, #4caf50);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .bar-gradient {
-    background: linear-gradient(90deg, #F5A623, #4CAF50);
+    background: linear-gradient(90deg, #f5a623, #4caf50);
   }
 }
