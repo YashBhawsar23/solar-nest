@@ -3,9 +3,9 @@
 const CLIENTS = [
   { name: "Gabriel India Limited", abbr: "GIL" },
   { name: "Tata International Limited", abbr: "TIL" },
-  { name: "TCS", abbr: "TCS" },
+  { name: "Tata Consultancy Services", abbr: "TCS" },
   { name: "Force Motors", abbr: "FM" },
-  { name: "MG Polypack", abbr: "MGP" },
+  { name: "MG Polyplast", abbr: "MGP" },
 ];
 
 // Defined at module level with stable keys — server & client render identically
